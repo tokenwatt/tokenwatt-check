@@ -123,3 +123,10 @@ def test_rtx5090_measured_reference():
     assert lv["BF16 matmul"] == lv["memory copy bandwidth"] == lv["clocks under load"] == "PASS"
     assert "healthy RTX 5090 reference" in next(f.message for f in findings if f.check == "BF16 matmul")
     assert "no measured reference" not in next(f.message for f in findings if f.check == "clocks under load")
+
+
+def test_rtx_pro_6000_reference_is_workstation_edition_only():
+    name, ref = reference_for("NVIDIA RTX PRO 6000 Blackwell Workstation Edition")
+    assert name == "RTX PRO 6000 Blackwell Workstation" and ref.get("measured") and ref["tflops"] == 380
+    assert reference_for("NVIDIA RTX PRO 6000 Blackwell Server Edition") is None
+    assert reference_for("NVIDIA RTX 6000 Ada Generation")[0] == "RTX 6000 Ada"

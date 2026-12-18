@@ -14,6 +14,11 @@ pip install tokenwatt-check torch    # torch is usually already there on GPU ima
 tokenwatt-check
 ```
 
+If pip answers `externally-managed-environment` (images built on Ubuntu 24.04 or newer mark the system Python this way):
+in a throwaway container, `pip install --break-system-packages tokenwatt-check` is fine. On a machine you keep, use a
+virtual environment that can see the installed PyTorch (needs the `python3-venv` package):
+`python3 -m venv --system-site-packages ~/twc && ~/twc/bin/pip install tokenwatt-check && ~/twc/bin/tokenwatt-check`.
+
 ```
   OVERALL: ❌ FAIL
 
@@ -109,6 +114,7 @@ Compute, bandwidth and clock-under-load are compared with a healthy card of the 
 | H200 | 660 TFLOPS | 1,460 MHz | 4.3 TB/s | measured, RunPod Secure Cloud, 700 W |
 | A100 SXM 80GB | 260 TFLOPS | 1,235 MHz | 1.75 TB/s | measured, 3 nodes, 400 W |
 | L40S | 170 TFLOPS | 1,215 MHz | 0.65 TB/s | measured, 2 nodes, 350 W |
+| RTX PRO 6000 Workstation Edition | 380 TFLOPS | 2,055 MHz | 1.47 TB/s | measured, 1 card (ours), 600 W |
 | RTX 5090 | 205 TFLOPS | 2,550 MHz | 1.5 TB/s | measured, 1 card (community), 575 W |
 | RTX 4090 | 160 TFLOPS | 2,480 MHz | 0.92 TB/s | measured, 3 nodes, 450 W |
 | A40 | 107 TFLOPS | 1,300 MHz | 0.56 TB/s | measured, 2 nodes, 300 W |
